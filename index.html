@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>赤いボタン</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: sans-serif;
+      background: #111827;
+      color: white;
+      user-select: none;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: none;
+      background: #e11d48;
+      color: white;
+      font-size: 30px;
+      font-weight: bold;
+      box-shadow: 0 14px 0 #9f1239, 0 20px 30px rgba(0,0,0,0.4);
+      cursor: pointer;
+    }
+
+    .button:active {
+      transform: translateY(10px);
+      box-shadow: 0 4px 0 #9f1239, 0 8px 16px rgba(0,0,0,0.4);
+    }
+
+    .message {
+      margin-top: 35px;
+      font-size: 24px;
+      min-height: 32px;
+    }
+
+    .count {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #d1d5db;
+    }
+  </style>
+</head>
+<body>
+  <h1>赤いボタン</h1>
+
+  <button class="button" onclick="pushButton()">終了</button>
+
+  <div class="message" id="message"></div>
+  <div class="count" id="count">押した回数：0回</div>
+
+  <script>
+    let count = 0;
+
+    function pushButton() {
+      count++;
+
+      document.getElementById("message").textContent = "ピッ！押せた！";
+      document.getElementById("count").textContent = `押した回数：${count}回`;
+
+      if (navigator.vibrate) {
+        navigator.vibrate(80);
+      }
+
+      const audio = new AudioContext();
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = 600;
+      gain.gain.value = 0.1;
+
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+
+      oscillator.start();
+      oscillator.stop(audio.currentTime + 0.08);
+    }
+  </script>
+</body>
+</html>
